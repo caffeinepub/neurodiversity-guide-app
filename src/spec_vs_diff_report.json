@@ -1,0 +1,33 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T08:11:47.282Z",
+  "summary": "Diff shows progress toward Option A: a new backend ensureAccess() entrypoint checks for anonymous callers and begins to auto-grant #user, and frontend initialization appears to shift away from requiring caffeineAdminToken by calling ensureAccess() for normal users. However, due to truncation and limited direct evidence, key REQ-1 acceptance criteria (actual permission grant, idempotency, and coverage of protected endpoints) are not verifiably implemented from the provided diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Automatically grant any authenticated (non-anonymous) caller the \"user\" permission in an idempotent way, without granting admin, without affecting anonymous callers, such that protected #user endpoints succeed post-assignment.",
+      "reason": "backend/main.mo shows a new ensureAccess() with an anonymous check and a conditional beginning with `if (not (AccessControl.hasPermission(..., #user))) {`, but the actual state mutation that grants #user (and any safeguards around not granting admin / idempotency) is not visible due to truncation. Also, no direct evidence shows protected endpoints (e.g., getCallerUserProfile/saveCallerUserProfile/createForumPost/getProgressTrackerData) calling ensureAccess() or otherwise triggering the automatic assignment.",
+      "evidence": [
+        "backend/main.mo (truncated; ensureAccess() added but permission-granting logic not shown)",
+        "backend/main.mo (no visible changes to protected endpoints in provided excerpt)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added generalized URL/sessionStorage parameter persistence utilities (storeSessionParameter/getSessionParameter/getPersistedUrlParameter) and hash-parameter removal helper, beyond specifically removing dependency on caffeineAdminToken for normal users.",
+      "reason": "REQ-2 asks to stop depending on caffeineAdminToken for normal-user initialization; it does not request adding a general URL parameter persistence layer or sessionStorage-based secret handling utilities.",
+      "evidence": [
+        "frontend/src/utils/urlParams.ts (new sessionStorage persistence helpers and related documentation)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/utils/urlParams.ts",
+    "project_state.json"
+  ]
+}

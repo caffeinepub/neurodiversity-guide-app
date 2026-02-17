@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [
+    "Decision: Automatically assign the \"user\" role/permission to every signed-in Internet Identity user (Option A) instead of relying on an admin token in the URL for access-control initialization."
+  ],
+  "known_issues": [
+    "Bug: App can load indefinitely because signed-in Internet Identity users are not granted required access-control permissions when admin token is missing, causing backend calls (e.g., getCallerUserProfile) to fail with Unauthorized."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-update-the-frontend-actor-initialization-so-it-no-longer-depends-on-the-url-hash-parameter-caffeineadmintoken-to-initialize-access-control-for-normal-users-and-instead-triggers-relies-on-the-backend-s-automatic-user-permission-assignment-for-authenticated-identities",
+      "title": "Update the frontend actor initialization so it no longer depends on the URL hash parameter \"caffeineAdminToken\" to initialize access control for normal users, and instead triggers/relies on the backend’s automatic \"user\" permission assignment for authenticated identities.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Update backend access control so that any authenticated Internet Identity caller is automatically granted the \"user\" permission without requiring an admin token in the URL, and ensure the operation is safe to call repeatedly (idempotent).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Neurodiversity Guide",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

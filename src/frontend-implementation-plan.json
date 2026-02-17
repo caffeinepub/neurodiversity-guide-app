@@ -1,0 +1,28 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove admin-token URL dependency from actor initialization (Option A)",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Update frontend actor initialization to avoid caffeineAdminToken for normal users and rely on backend automatic user permission assignment for authenticated identities.",
+      "acceptanceCriteria": [
+        "After logging in with Internet Identity, the app does not call _initializeAccessControlWithSecret with an empty token for normal users.",
+        "The app loads authenticated pages (e.g., Dashboard and Onboarding/Settings profile fetch) without getting stuck in an indefinite loading state when no caffeineAdminToken is present.",
+        "Removing caffeineAdminToken from the URL does not break normal user flows."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Remove the unconditional dependency on getSecretParameter('caffeineAdminToken') and stop calling _initializeAccessControlWithSecret with an empty string. For authenticated identities, trigger the backend’s automatic role assignment by calling the backend capability meant for this purpose (e.g., ensureAccess()) during actor initialization. If a non-empty caffeineAdminToken is present, keep it as an optional admin-only path without blocking normal users. Use the authorization component’s frontend guidance for auth-gated data loading behavior (actor-dependent queries) to prevent loading deadlocks; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/urlParams.ts",
+          "operation": "modify",
+          "description": "Adjust documentation/comments and any token-handling helpers as needed so normal user flows do not require caffeineAdminToken, while preserving safe optional parsing for admin-only scenarios. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

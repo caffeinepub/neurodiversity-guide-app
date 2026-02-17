@@ -1,0 +1,68 @@
+{
+  "kind": "build_request",
+  "title": "Fix infinite loading by auto-assigning signed-in users the 'user' permission (Option A)",
+  "projectName": "Neurodiversity Guide",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update backend access control so that any authenticated Internet Identity caller is automatically granted the \"user\" permission without requiring an admin token in the URL, and ensure the operation is safe to call repeatedly (idempotent).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "option A"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A caller who is authenticated (non-anonymous principal) can successfully call getCallerUserProfile() without providing caffeineAdminToken.",
+        "Protected endpoints guarded by #user (e.g., saveCallerUserProfile, createForumPost, getProgressTrackerData) succeed for authenticated users after automatic role assignment.",
+        "The automatic user-permission assignment does not grant admin permissions and does not affect anonymous callers.",
+        "Repeated calls/initializations do not trap and do not corrupt access control state."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the frontend actor initialization so it no longer depends on the URL hash parameter \"caffeineAdminToken\" to initialize access control for normal users, and instead triggers/relies on the backend’s automatic \"user\" permission assignment for authenticated identities.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "option A"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After logging in with Internet Identity, the app does not call _initializeAccessControlWithSecret with an empty token for normal users.",
+        "The app loads authenticated pages (e.g., Dashboard and Onboarding/Settings profile fetch) without getting stuck in an indefinite loading state when no caffeineAdminToken is present.",
+        "Removing caffeineAdminToken from the URL does not break normal user flows."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing Option B (admin-token-in-URL based initialization for normal users).",
+    "Adding new third-party authentication providers or external databases."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-actor-initialization-so-it-no-longer-depends-on-the-url-hash-parameter-caffeineadmintoken-to-initialize-access-control-for-normal-users-and-instead-triggers-relies-on-the-backend-s-automatic-user-permission-assignment-for-authenticated-identities",
+      "featureTitle": "Update the frontend actor initialization so it no longer depends on the URL hash parameter \"caffeineAdminToken\" to initialize access control for normal users, and instead triggers/relies on the backend’s automatic \"user\" permission assignment for authenticated identities.",
+      "files": [
+        "frontend/src/utils/urlParams.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

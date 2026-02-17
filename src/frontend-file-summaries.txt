@@ -1,0 +1,8 @@
+{
+  "frontend/src/pages/SignedOutReadOnlyPage.tsx": "Informational page explaining which features are available without login and which require authentication, with navigation to accessible areas.",
+  "frontend/src/pages/accommodations/AccommodationRequestPage.tsx": "Workplace accommodation request submission page that requires authentication, currently showing a coming soon placeholder.",
+  "frontend/src/pages/letters/LetterGeneratorPage.tsx": "Accommodation letter generator page that requires authentication, currently showing a coming soon placeholder with corrected import statement.",
+  "frontend/src/index.css": "Global CSS file with Tailwind directives and OKLCH-based design tokens for light and dark themes, featuring a calm blue-tinted color palette suitable for healthcare/education applications.",
+  "frontend/src/hooks/useActor.ts": "Initializes the backend actor with Internet Identity authentication, calling ensureAccess() for normal users to receive automatic role assignment, or _initializeAccessControlWithSecret() only when an admin token is explicitly provided.",
+  "frontend/src/utils/urlParams.ts": "Utility functions for parsing and managing URL parameters with secure hash-based secret handling; updated documentation clarifies that caffeineAdminToken is optional and only needed for admin initialization."
+}
